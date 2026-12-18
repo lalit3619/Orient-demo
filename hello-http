@@ -1,0 +1,14 @@
+### Simple GET Request
+GET https://jsonplaceholder.typicode.com/todos/1
+Accept: application/json
+
+### Simple POST Request
+POST https://jsonplaceholder.typicode.com/posts
+Content-Type: application/json
+
+{
+  "title": "Hello HTTP",
+  "body": "My first Git project",
+  "userId": 1
+}
+
