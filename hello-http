@@ -8,7 +8,7 @@ Content-Type: application/json
 
 {
   "title": "Hello HTTP",
-  "body": "My first Git project",
+  "body": "My first Git project -1 ",
   "userId": 1
 }
 
