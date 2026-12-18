@@ -3,19 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apache Test Page • v2.0</title>
+  <title>Apache Sanity Check • v3.0</title>
   <style>
     :root {
-      --bg-1: #eef2ff;
-      --bg-2: #e0f2fe;
-      --bg-3: #fce7f3;
-      --surface: rgba(255, 255, 255, 0.85);
-      --text: #0f172a;
-      --muted: #475569;
-      --primary: #4f46e5;
-      --accent: #06b6d4;
-      --green: #16a34a;
-      --border: rgba(15, 23, 42, 0.08);
+      --bg: #1c1917;
+      --panel: #292524;
+      --ink: #fafaf9;
+      --muted: #a8a29e;
+      --amber: #f59e0b;
+      --coral: #fb7185;
+      --emerald: #34d399;
+      --line: rgba(250, 250, 249, 0.12);
     }
 
     * {
@@ -25,122 +23,151 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       min-height: 100vh;
-      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background:
+        linear-gradient(125deg, rgba(245, 158, 11, 0.18), transparent 45%),
+        linear-gradient(305deg, rgba(251, 113, 133, 0.16), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
       padding: 1.5rem;
     }
 
-    .card {
+    .frame {
       width: 100%;
-      max-width: 680px;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 2.5rem;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.1);
-      text-align: center;
+      max-width: 720px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
-    .pill {
-      display: inline-flex;
+    .top {
+      padding: 1.75rem 2rem;
+      background: linear-gradient(90deg, var(--amber), var(--coral));
+      color: #1c1917;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 0.45rem;
-      background: #dcfce7;
-      color: var(--green);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      background: var(--green);
-      border-radius: 50%;
-    }
-
-    h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin-bottom: 0.6rem;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-bottom: 2rem;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 1rem;
-      margin-bottom: 2rem;
-      text-align: left;
     }
 
-    .stat {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1rem 1.15rem;
+    .top h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
     }
 
-    .stat-label {
-      font-size: 0.72rem;
+    .tag {
+      background: rgba(28, 25, 23, 0.18);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary);
-      margin-bottom: 0.25rem;
+      white-space: nowrap;
     }
 
-    .stat-value {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-      word-break: break-word;
+    .body {
+      padding: 2rem;
     }
 
-    .btn {
-      display: inline-block;
-      background: linear-gradient(90deg, var(--primary), var(--accent));
-      color: #ffffff;
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button {
       border: none;
-      border-radius: 12px;
-      padding: 0.8rem 1.5rem;
-      font-size: 0.95rem;
-      font-weight: 600;
+      border-radius: 10px;
+      padding: 0.7rem 1.15rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
+      font-size: 0.9rem;
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.95;
+    .run {
+      background: var(--emerald);
+      color: #064e3b;
     }
 
-    .footer {
-      margin-top: 1.75rem;
-      font-size: 0.82rem;
+    .clear {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .console {
+      background: #0c0a09;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.15rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #e7e5e4;
+      min-height: 120px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .meta {
+      margin-top: 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
       color: var(--muted);
+      font-size: 0.82rem;
     }
   </style>
 </head>
+<body>
+  <div class="frame">
+    <div class="top">
+      <h1>Apache Canary Build</h1>
+      <span class="tag">v3.0 • Test</span>
+    </div>
+    <div class="body">
+      <div class="row">
+        <button class="run" id="pingBtn">Run Live HEAD Check</button>
+        <button class="clear" id="clearBtn">Clear Log</button>
+      </div>
+      <div class="console" id="log">Ready. Click "Run Live HEAD Check" to verify Apache headers.</div>
+      <div class="meta">
+        <span id="path">Path: /</span>
+        <span id="buildId">Build: v3.0</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const logEl = document.getElementById("log");
+    const pathEl = document.getElementById("path");
+    pathEl.textContent = "Path: " + window.location.pathname;
+
+    function writeLog(msg) {
+      const ts = new Date().toISOString().split("T")[1].slice(0, 12);
+      logEl.textContent = `[${ts}] ${msg}\n` + logEl.textContent.replace(/^Ready\..*\n?/, "");
+    }
+
+    document.getElementById("pingBtn").addEventListener("click", async () => {
+      const start = performance.now();
+      try {
+        const res = await fetch(window.location.href, { method: "HEAD", cache: "no-store" });
+        const ms = (performance.now() - start).toFixed(1);
+        const serverHdr = res.headers.get("server") || "(hidden)";
+        writeLog(`HTTP ${res.status} ${res.statusText} | ${ms} ms | Server: ${serverHdr}`);
+      } catch (err) {
+        writeLog(`Check failed: ${err.message}`);
+      }
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      logEl.textContent = "";
+    });
+  </script>
+</body>
+</html>
